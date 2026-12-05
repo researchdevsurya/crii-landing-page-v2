@@ -143,7 +143,7 @@ const MainPage = () => {
               Home
             </Link>
             <Link
-              to="/apply"
+              to="/apply?refid=1d6d531d-f9ce-4343-ab92-240b05bf11a4"
               className="px-6 sm:px-7 py-2.5 sm:py-3 rounded-full bg-[#1d1d1f] hover:bg-black text-white text-sm sm:text-base font-medium tracking-tight transition-all duration-200"
             >
               Nominate School

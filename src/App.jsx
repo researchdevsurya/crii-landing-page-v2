@@ -20,6 +20,8 @@ import AudienceSection from "./pages/V2/AudienceSection";
 import AppleScrollSection from "./pages/V2/AppleScrollSection";
 import StudentPathwaysHero from "./pages/V2/StudentPathwaysHero";
 import ExploreBeforeYouDecide from "./pages/V2/ZeroCostSection";
+import { RegisterForEvents } from "./pages/V2/RegisterForEvents/RegisterForEvents";
+import { CriEventConsent } from "./pages/V2/RegisterForEvents/CriEventConsent";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -117,7 +119,9 @@ export default function App() {
             <Route path="/pathways" element={<StudentPathwaysHero />} />
             <Route path="/explore" element={<ExploreBeforeYouDecide />} />
 
-            <Route path="/apply" element={<ApplyPage />} />
+            {/* <Route path="/apply" element={<ApplyPage />} /> */}
+            <Route path="/apply" element={<RegisterForEvents />} />
+            <Route path="/cri_event_concent" element={<CriEventConsent />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsConditions />} />
             <Route path="/dubai" element={<DubaiHomePage />} />
