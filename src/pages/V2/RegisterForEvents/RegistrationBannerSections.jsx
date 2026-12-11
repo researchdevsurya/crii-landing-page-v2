@@ -166,12 +166,33 @@ const sections = [
 
 // Individual feature section
 const FeatureSection = ({ section }) => (
-  <div
-    className={`mx-auto grid items-center md:max-w-[80%] gap-10 lg:grid-cols-2 lg:gap-16 ${
-      section.reverse ? "lg:[&>div:first-child]:order-2" : ""
-    }`}
-  >
-    <div className="relative overflow-hidden rounded-2xl border-gray-200/80 bg-white">
+  <div className="mx-auto grid grid-cols-1 gap-y-6 sm:gap-y-8 md:max-w-[80%] lg:grid-cols-2 lg:gap-x-16 lg:gap-y-0">
+    {/* Eyebrow & Title (top on mobile/tablet; paired above content on desktop) */}
+    <div
+      data-aos="fade"
+      data-aos-delay="150"
+      data-aos-duration="1200"
+      className={
+        section.reverse
+          ? "lg:col-start-1 lg:row-start-1 lg:self-end"
+          : "lg:col-start-2 lg:row-start-1 lg:self-end"
+      }
+    >
+      <span className="text-sm font-semibold text-slate-800">
+        {section.tag}
+      </span>
+
+      <h2 className="mt-4 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
+        {section.title}
+      </h2>
+    </div>
+
+    {/* Image (middle on mobile/tablet; full column on desktop) */}
+    <div
+      className={`relative overflow-hidden rounded-2xl border-gray-200/80 bg-white lg:row-start-1 lg:row-span-2 lg:self-center ${
+        section.reverse ? "lg:col-start-2" : "lg:col-start-1"
+      }`}
+    >
       <img
         src={section.image}
         alt={section.imageAlt}
@@ -183,14 +204,18 @@ const FeatureSection = ({ section }) => (
       />
     </div>
 
-    <div data-aos="fade" data-aos-delay="200" data-aos-duration="1200">
-      <span className="text-sm font-semibold text-gray-600">{section.tag}</span>
-
-      <h2 className="mt-4 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
-        {section.title}
-      </h2>
-
-      <p className="mt-5 text-base leading-8 text-gray-600">
+    {/* Content: Description & Points (bottom on mobile/tablet; below title on desktop) */}
+    <div
+      data-aos="fade"
+      data-aos-delay="200"
+      data-aos-duration="1200"
+      className={
+        section.reverse
+          ? "lg:col-start-1 lg:row-start-2 lg:self-start"
+          : "lg:col-start-2 lg:row-start-2 lg:self-start"
+      }
+    >
+      <p className="text-base leading-8 text-gray-600 lg:mt-5">
         {section.description}
       </p>
 

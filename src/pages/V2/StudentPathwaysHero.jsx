@@ -372,14 +372,14 @@ export default function StudentPathwaysHero() {
   ============================================================ */
 
   const wordBase =
-    "absolute z-20 will-change-[transform,opacity] opacity-0 select-none drop-shadow-[0_10px_35px_rgba(0,0,0,0.85)]";
+    "absolute z-20 will-change-[transform,opacity] opacity-0 select-none ";
 
   const wordTitle =
-    "text-[clamp(3.2rem,8.5vw,9.5rem)] font-semibold tracking-[-0.045em] leading-[0.92] text-white";
+    "text-[clamp(3.2rem,8.5vw,9.5rem)] font-semibold tracking-[-0.045em] leading-[0.92] text-slate-800";
 
   // const wordEyebrow =    "text-sm sm:text-lg md:text-xl font-medium uppercase  text-white/85 mb-1 sm:mb-2";
   const wordEyebrow =
-    "text-[clamp(3.2rem,8.5vw,9.5rem)] font-semibold tracking-[-0.045em] leading-[0.92] text-white";
+    "text-[clamp(3.2rem,8.5vw,9.5rem)] font-semibold tracking-[-0.045em] leading-[0.92] text-slate-800";
 
   return (
     <section
@@ -449,10 +449,10 @@ export default function StudentPathwaysHero() {
           className="absolute left-1/2 top-[7%] z-20 w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 text-center will-change-[transform,opacity] md:top-[8%]"
           style={{ transform: "translate3d(-50%,0,0)" }}
         >
-          <p className="mt-20 text-[clamp(2.75rem,7.5vw,7.5rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-white">
+          <p className="mt-20 text-[clamp(2.75rem,7.5vw,7.5rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-slate-800">
             Students today have
           </p>
-          <h1 className="mt-2 text-[clamp(2.75rem,7.5vw,7.5rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-white">
+          <h1 className="mt-2 text-[clamp(2.75rem,7.5vw,7.5rem)] font-semibold leading-[0.94] tracking-[-0.04em] text-slate-800">
             More choices
           </h1>
         </div>
