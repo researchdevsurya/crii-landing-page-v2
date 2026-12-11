@@ -81,7 +81,7 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 bg-[#f5f5f7]/80 backdrop-blur-md border-b border-black/[0.08] transition-all duration-300 ease-in-out ${
+      className={`fixed top-0 left-0 w-full z-50 bg-[#ffffff]/80 backdrop-blur-md border-b border-black/[0.08] transition-all duration-300 ease-in-out ${
         visible
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-0 -translate-y-full pointer-events-none"

@@ -43,11 +43,6 @@ export default function Footer() {
                 className="h-20 w-auto opacity-90 group-hover:opacity-100 transition-opacity"
                 dark={true}
               />
-              <div className="flex flex-col">
-                <span className="text-xl font-semibold text-white tracking-tight leading-tight group-hover:text-blue-400 transition-colors">
-                  Career Ready India
-                </span>
-              </div>
             </Link>
             <p className="text-slate-300 text-sm leading-relaxed mb-8">
               A national initiative to equip schools with everything they need

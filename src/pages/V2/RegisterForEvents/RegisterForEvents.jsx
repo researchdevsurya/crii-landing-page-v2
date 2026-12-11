@@ -26,8 +26,11 @@ import {
   RefreshCw,
   Award,
   BookOpen,
+  FileCheck2,
+  X,
 } from "lucide-react";
 import { RegistrationBannerSections } from "./RegistrationBannerSections";
+import { CONSENT_SECTIONS } from "./consentData";
 
 /* ═══════════════════════════════════════════════════════════════
    SEARCHABLE DROPDOWN COMPONENT
@@ -107,7 +110,7 @@ function SearchableDropdown({
           onFocus={() => {
             if (!disabled && !loading) setIsOpen(true);
           }}
-          className={`w-full bg-slate-50/70 border rounded-xl pl-3.5 sm:pl-4 pr-10 py-3 text-[13px] sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
+          className={`w-full bg-slate-50/70 border rounded-xl pl-3.5 sm:pl-4 pr-10 py-3 text-[13px] sm:text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
             disabled
               ? "bg-slate-100/70 text-slate-400 cursor-not-allowed border-slate-200"
               : error
@@ -228,6 +231,21 @@ export const RegisterForEvents = () => {
     rawRefid ? "checking" : "missing",
   ); // "checking" | "valid" | "invalid" | "missing"
   const [invalidLinkPopup, setInvalidLinkPopup] = useState(!rawRefid);
+  const [consentModalOpen, setConsentModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!consentModalOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setConsentModalOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [consentModalOpen]);
   const [invalidLinkMessage, setInvalidLinkMessage] = useState(
     !rawRefid
       ? "An official invite link (RefID) is required to access this form."
@@ -546,7 +564,8 @@ export const RegisterForEvents = () => {
         const payload = {
           form_id: 1,
           refid: activeRefid,
-          eventCity: values.eventCity || verifiedEventCity || rawCityParam || null,
+          eventCity:
+            values.eventCity || verifiedEventCity || rawCityParam || null,
           urlCity: rawCityParam || null,
           schoolName: values.schoolName,
           boardId: values.boardId,
@@ -613,7 +632,8 @@ export const RegisterForEvents = () => {
     (Number(formik.values.totalStudents11And12) || 0);
 
   const displayCityTitle =
-    verifiedEventCity || (requiresCitySelection ? "India" : rawCityParam || "India");
+    verifiedEventCity ||
+    (requiresCitySelection ? "India" : rawCityParam || "India");
 
   const displayEventTitle =
     eventParam || verifiedEventName || "Career Ready India Conclave";
@@ -633,10 +653,6 @@ export const RegisterForEvents = () => {
         title={`Register Your School in ${displayEventTitle} — ${displayCityTitle} | CRII`}
         description="Register your institution for the official CRII School Career & Guidance Event. Empower your Class 8 to Class 12 students with national psychometric assessments, stream selection, and career pathways."
       />
-      <br />
-      <br />
-      <br />
-
       <RegistrationBannerSections />
       <div className="min-h-screen bg-white pt-20 sm:pt-24 pb-12 sm:pb-20 px-3 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
@@ -648,30 +664,27 @@ export const RegisterForEvents = () => {
             className="mb-8 sm:mb-10 rounded-3xl  border-slate-200/80 bg-gradient-to-b  px-5 py-7 sm:px-10 sm:py-10"
           >
             <div className="flex flex-col items-center text-center space-y-4 sm:space-y-5">
-              <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-[1.15] max-w-3xl">
-                What is{" "}
-                <span className="text-blue-600">Career Ready India</span>?
+              <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-800 tracking-tight leading-[1.15] max-w-3xl">
+                What is <span className="">Career Ready India</span>?
               </h2>
 
               <p className="text-sm sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-3xl">
-                <strong className="font-semibold text-slate-900">
+                <strong className="font-semibold text-slate-800">
                   Career Ready India Initiative (CRII)
                 </strong>{" "}
                 is a national Higher Education &amp; School Partnership
                 programme—now in strategic partnership with{" "}
-                <strong className="font-semibold text-slate-900">
+                <strong className="font-semibold text-slate-800">
                   Times Network
                 </strong>
                 —on a mission to make{" "}
-                <strong className="font-semibold text-slate-900">
+                <strong className="font-semibold text-slate-800">
                   10,000+ schools
                 </strong>{" "}
                 across India career and college ready. Everything a Grade 8–12
                 student and institution needs is delivered at{" "}
-                <strong className="font-semibold text-blue-700">
-                  zero cost
-                </strong>{" "}
-                to participating schools.
+                <strong className="font-semibold ">zero cost</strong> to
+                participating schools.
               </p>
             </div>
           </motion.section>
@@ -684,7 +697,7 @@ export const RegisterForEvents = () => {
               transition={{ duration: 0.4, ease: "easeOut" }}
               className="text-center mb-5 sm:mb-7 px-2 space-y-2.5"
             >
-              <h1 className="text-lg sm:text-2xl font-bold text-slate-900 tracking-tight leading-snug">
+              <h1 className="text-lg sm:text-2xl font-bold text-slate-800 tracking-tight leading-snug">
                 Register Your School in{" "}
                 <AnimatePresence mode="wait">
                   <motion.span
@@ -693,13 +706,13 @@ export const RegisterForEvents = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.25 }}
-                    className="text-blue-600 inline"
+                    className="text-slate-800 inline"
                   >
                     {displayEventTitle}
                   </motion.span>
                 </AnimatePresence>{" "}
                 <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap">
-                  <span className="text-slate-900">—</span>
+                  <span className="text-slate-800">—</span>
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={displayCityTitle}
@@ -707,7 +720,7 @@ export const RegisterForEvents = () => {
                       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                       exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
                       transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="text-blue-600 inline-block"
+                      className="text-slate-800 inline-block"
                     >
                       {displayCityTitle}
                     </motion.span>
@@ -726,30 +739,30 @@ export const RegisterForEvents = () => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -6, scale: 0.96 }}
                       transition={{ duration: 0.25 }}
-                      className="inline-flex flex-wrap items-center justify-center gap-2.5 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-xs font-semibold text-blue-700"
+                      className="inline-flex flex-wrap items-center justify-center gap-2.5 px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700"
                     >
                       {activeLocationMeta.date && (
                         <span className="inline-flex items-center gap-1.5">
-                          <CalendarCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                          <CalendarCheck className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                           <span>{activeLocationMeta.date}</span>
                         </span>
                       )}
                       {activeLocationMeta.date && activeLocationMeta.time && (
-                        <span className="text-blue-300">•</span>
+                        <span className="text-slate-400">•</span>
                       )}
                       {activeLocationMeta.time && (
                         <span className="inline-flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                          <Clock className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                           <span>{activeLocationMeta.time}</span>
                         </span>
                       )}
                       {(activeLocationMeta.date || activeLocationMeta.time) &&
                         activeLocationMeta.venue && (
-                          <span className="text-blue-300">•</span>
+                          <span className="text-slate-400">•</span>
                         )}
                       {activeLocationMeta.venue && (
                         <span className="inline-flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                          <MapPin className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                           <span>{activeLocationMeta.venue}</span>
                         </span>
                       )}
@@ -766,7 +779,7 @@ export const RegisterForEvents = () => {
                     <AlertCircle className="w-6 h-6" />
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                    <h3 className="text-base sm:text-lg font-bold text-slate-800">
                       {refidStatus === "missing"
                         ? "Invite Link Required"
                         : "Link Not Found"}
@@ -806,12 +819,12 @@ export const RegisterForEvents = () => {
                     Registration Successful
                   </span>
 
-                  <h2 className="text-lg sm:text-3xl font-extrabold text-slate-900">
+                  <h2 className="text-lg sm:text-3xl font-extrabold text-slate-800">
                     Thank You, {submittedData?.principalName || "Principal"}!
                   </h2>
 
                   <p className="mt-3 text-slate-600 max-w-lg mx-auto text-xs sm:text-base">
-                    <strong className="text-slate-900">
+                    <strong className="text-slate-800">
                       {submittedData?.schoolName}
                     </strong>{" "}
                     has been successfully registered for the CRII Career
@@ -824,7 +837,7 @@ export const RegisterForEvents = () => {
                       <span className="text-slate-500 font-medium text-[11px] sm:text-sm">
                         Education Board:
                       </span>
-                      <span className="text-slate-900 font-semibold">
+                      <span className="text-slate-800 font-semibold">
                         {submittedData?.boardName || "Affiliated Board"}
                       </span>
                     </div>
@@ -832,7 +845,7 @@ export const RegisterForEvents = () => {
                       <span className="text-slate-500 font-medium text-[11px] sm:text-sm">
                         Location:
                       </span>
-                      <span className="text-slate-900 font-semibold">
+                      <span className="text-slate-800 font-semibold">
                         {submittedData?.cityName}, {submittedData?.stateName}
                       </span>
                     </div>
@@ -840,7 +853,7 @@ export const RegisterForEvents = () => {
                       <span className="text-slate-500 font-medium text-[11px] sm:text-sm">
                         WhatsApp Updates:
                       </span>
-                      <span className="text-slate-900 font-semibold">
+                      <span className="text-slate-800 font-semibold">
                         +91 {submittedData?.whatsappNumber}
                       </span>
                     </div>
@@ -848,7 +861,7 @@ export const RegisterForEvents = () => {
                       <span className="text-slate-500 font-medium text-[11px] sm:text-sm">
                         Official Email:
                       </span>
-                      <span className="text-slate-900 font-semibold break-all">
+                      <span className="text-slate-800 font-semibold break-all">
                         {submittedData?.principalEmail}
                       </span>
                     </div>
@@ -934,12 +947,14 @@ export const RegisterForEvents = () => {
 
                     {/* Event City Fallback Selector (only shown if URL/invite has no valid city) */}
                     {requiresCitySelection && (
-                      <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-2.5">
+                      <div className="space-y-2.5">
                         {cityProvidedFromUrl && (
                           <p className="text-[11px] sm:text-xs text-amber-800 font-medium flex items-center gap-1.5">
                             <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-600" />
                             <span>
-                              Event location for &ldquo;{cityProvidedFromUrl}&rdquo; was not found. Please select your Event City below.
+                              Event location for &ldquo;{cityProvidedFromUrl}
+                              &rdquo; was not found. Please select your Event
+                              City below.
                             </span>
                           </p>
                         )}
@@ -981,7 +996,7 @@ export const RegisterForEvents = () => {
                             value={formik.values.schoolName}
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
-                            className={`w-full bg-slate-50/70 border rounded-xl px-3.5 sm:px-4 py-3 text-[13px] sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
+                            className={`w-full bg-slate-50/70 border rounded-xl px-3.5 sm:px-4 py-3 text-[13px] sm:text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
                               formik.touched.schoolName &&
                               formik.errors.schoolName
                                 ? "border-rose-300 focus:border-rose-500"
@@ -1067,7 +1082,7 @@ export const RegisterForEvents = () => {
                         value={formik.values.address}
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
-                        className={`w-full bg-slate-50/70 border rounded-xl px-3.5 sm:px-4 py-3 text-[13px] sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 resize-y ${
+                        className={`w-full bg-slate-50/70 border rounded-xl px-3.5 sm:px-4 py-3 text-[13px] sm:text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 resize-y ${
                           formik.touched.address && formik.errors.address
                             ? "border-rose-300 focus:border-rose-500"
                             : "border-slate-200 focus:border-blue-500 hover:border-slate-300"
@@ -1112,7 +1127,7 @@ export const RegisterForEvents = () => {
                         value={formik.values.principalName}
                         onChange={formik.handleChange}
                         onBlur={formik.handleBlur}
-                        className={`w-full bg-slate-50/70 border rounded-xl px-3.5 sm:px-4 py-3 text-[13px] sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
+                        className={`w-full bg-slate-50/70 border rounded-xl px-3.5 sm:px-4 py-3 text-[13px] sm:text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
                           formik.touched.principalName &&
                           formik.errors.principalName
                             ? "border-rose-300 focus:border-rose-500"
@@ -1149,7 +1164,7 @@ export const RegisterForEvents = () => {
                           value={formik.values.principalEmail}
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
-                          className={`w-full bg-slate-50/70 border rounded-xl px-3.5 sm:px-4 py-3 text-[13px] sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
+                          className={`w-full bg-slate-50/70 border rounded-xl px-3.5 sm:px-4 py-3 text-[13px] sm:text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
                             formik.touched.principalEmail &&
                             formik.errors.principalEmail
                               ? "border-rose-300 focus:border-rose-500"
@@ -1192,7 +1207,7 @@ export const RegisterForEvents = () => {
                               formik.setFieldValue("whatsappNumber", val);
                             }}
                             onBlur={formik.handleBlur}
-                            className={`w-full bg-slate-50/70 border rounded-xl pl-16 pr-4 py-3 text-[13px] sm:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
+                            className={`w-full bg-slate-50/70 border rounded-xl pl-16 pr-4 py-3 text-[13px] sm:text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
                               formik.touched.whatsappNumber &&
                               formik.errors.whatsappNumber
                                 ? "border-rose-300 focus:border-rose-500"
@@ -1261,7 +1276,7 @@ export const RegisterForEvents = () => {
                           value={formik.values.totalStudentsUpTo10}
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
-                          className={`w-full bg-white border rounded-xl px-3.5 sm:px-4 py-2.5 text-[13px] sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
+                          className={`w-full bg-white border rounded-xl px-3.5 sm:px-4 py-2.5 text-[13px] sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-normal outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
                             formik.touched.totalStudentsUpTo10 &&
                             formik.errors.totalStudentsUpTo10
                               ? "border-rose-300 focus:border-rose-500"
@@ -1297,7 +1312,7 @@ export const RegisterForEvents = () => {
                           value={formik.values.totalStudents11And12}
                           onChange={formik.handleChange}
                           onBlur={formik.handleBlur}
-                          className={`w-full bg-white border rounded-xl px-3.5 sm:px-4 py-2.5 text-[13px] sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
+                          className={`w-full bg-white border rounded-xl px-3.5 sm:px-4 py-2.5 text-[13px] sm:text-sm font-semibold text-slate-800 placeholder:text-slate-400 placeholder:font-normal outline-none focus:outline-none focus-visible:outline-none transition-colors duration-200 ${
                             formik.touched.totalStudents11And12 &&
                             formik.errors.totalStudents11And12
                               ? "border-rose-300 focus:border-rose-500"
@@ -1369,15 +1384,17 @@ export const RegisterForEvents = () => {
                         <span className="text-[11px] sm:text-sm text-slate-700 leading-relaxed pt-0.5">
                           I confirm that I am authorized to submit this school
                           event registration and agree to the{" "}
-                          <Link
-                            to="/cri_event_concent"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="text-[#1a73e8] font-medium hover:underline underline-offset-2 outline-none focus:outline-none focus-visible:outline-none"
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              setConsentModalOpen(true);
+                            }}
+                            className="text-[#1a73e8] font-medium hover:underline underline-offset-2 cursor-pointer outline-none focus:outline-none focus-visible:outline-none"
                           >
                             CRII Event Consent
-                          </Link>
+                          </button>
                           .
                         </span>
                       </label>
@@ -1436,6 +1453,120 @@ export const RegisterForEvents = () => {
           </div>
         </div>
       </div>
+
+      {/* Google-style Scrollable Event Consent Popup */}
+      <AnimatePresence>
+        {consentModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={() => setConsentModalOpen(false)}
+            className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="consent-dialog-title"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white w-full max-w-lg max-h-[82vh] rounded-[28px] shadow-2xl border border-slate-200/80 flex flex-col overflow-hidden"
+            >
+              {/* Dialog Header */}
+              <div className="px-6 pt-5 pb-4 border-b border-slate-100 flex items-start justify-between gap-4 shrink-0">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[#e8f0fe] text-[#1a73e8] flex items-center justify-center shrink-0">
+                    <FileCheck2 className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3
+                      id="consent-dialog-title"
+                      className="text-base sm:text-lg font-semibold text-[#1f1f1f] leading-snug"
+                    >
+                      CRII Event Registration Consent
+                    </h3>
+                    <p className="text-xs text-[#444746] mt-0.5">
+                      Institutional authorization &amp; participation guidelines
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setConsentModalOpen(false)}
+                  aria-label="Close consent dialog"
+                  className="p-2 -mr-2 -mt-1 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-colors cursor-pointer outline-none"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Scrollable Consent Body */}
+              <div className="px-6 py-4 overflow-y-auto space-y-5 text-[13px] sm:text-sm text-[#444746] leading-relaxed">
+                {CONSENT_SECTIONS.map((sec) => (
+                  <section key={sec.title} className="space-y-1.5">
+                    <h4 className="text-sm font-semibold text-[#1f1f1f]">
+                      {sec.title}
+                    </h4>
+                    <p>{sec.body}</p>
+                    {sec.bullets && (
+                      <ul className="space-y-1.5 pt-1">
+                        {sec.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-2 text-xs sm:text-[13px] text-[#444746]"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-[#1a73e8] shrink-0 mt-0.5" />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))}
+
+                <div className="rounded-2xl bg-[#f8f9fa] border border-slate-200/70 p-3.5 flex items-start gap-2.5 text-xs text-[#444746]">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <p>
+                    Questions? Contact{" "}
+                    <a
+                      href="mailto:support@careerreadyindia.com"
+                      className="text-[#1a73e8] font-medium hover:underline"
+                    >
+                      support@careerreadyindia.com
+                    </a>{" "}
+                    before submitting.
+                  </p>
+                </div>
+              </div>
+
+              {/* Dialog Footer */}
+              <div className="px-6 py-3.5 border-t border-slate-100 bg-white flex items-center justify-end gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setConsentModalOpen(false)}
+                  className="px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-[#1a73e8] hover:bg-[#e8f0fe]/70 transition-colors cursor-pointer outline-none"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    formik.setFieldValue("consent", true);
+                    setConsentModalOpen(false);
+                  }}
+                  className="px-5 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#1a73e8] hover:bg-[#1765cc] text-white transition-colors cursor-pointer outline-none"
+                >
+                  I Agree
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

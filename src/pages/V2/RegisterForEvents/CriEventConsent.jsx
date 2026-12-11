@@ -1,7 +1,8 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ShieldCheck, FileCheck2, CheckCircle2 } from "lucide-react";
 import SEO from "../../../components/SEO";
+import { CONSENT_SECTIONS } from "./consentData";
 
 export const CriEventConsent = () => {
   useEffect(() => {
@@ -46,79 +47,27 @@ export const CriEventConsent = () => {
             </div>
 
             <div className="p-5 sm:p-8 lg:p-10 space-y-6 text-sm sm:text-base text-slate-600 leading-relaxed">
-              <section className="space-y-2">
-                <h2 className="text-base sm:text-lg font-semibold text-slate-800">
-                  1. Institutional Authorization
-                </h2>
-                <p>
-                  By submitting the CRII Event Registration form, you confirm
-                  that you are the Principal, Head of Institution, or an
-                  officially authorized representative of the school, permitted
-                  to register the institution and submit student cohort counts
-                  for career guidance and psychometric assessment sessions.
-                </p>
-              </section>
-
-              <section className="space-y-2">
-                <h2 className="text-base sm:text-lg font-semibold text-slate-800">
-                  2. Event Coordination &amp; Communication Consent
-                </h2>
-                <p>
-                  You grant permission to the Career Ready India Initiative
-                  (CRII) coordination team to contact the designated Principal
-                  or school representative via official Email and WhatsApp
-                  (on the number provided) for:
-                </p>
-                <ul className="space-y-2 pt-1">
-                  <li className="flex items-start gap-2.5 text-sm text-slate-600">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                    <span>
-                      Confirming event dates, slot scheduling, and campus or
-                      online logistics.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5 text-sm text-slate-600">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                    <span>
-                      Sharing student orientation kits, event passes, and school
-                      portal activation instructions.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5 text-sm text-slate-600">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                    <span>
-                      Providing post-event guidance reports and institutional
-                      follow-up support.
-                    </span>
-                  </li>
-                </ul>
-              </section>
-
-              <section className="space-y-2">
-                <h2 className="text-base sm:text-lg font-semibold text-slate-800">
-                  3. Accuracy of Student Cohort Details
-                </h2>
-                <p>
-                  The student counts entered for classes up to 10th and classes
-                  11th &amp; 12th are used solely to plan assessment capacity,
-                  counsellor allocation, and orientation materials. Approximate
-                  figures may be updated later with your assigned CRII
-                  coordinator prior to the event date.
-                </p>
-              </section>
-
-              <section className="space-y-2">
-                <h2 className="text-base sm:text-lg font-semibold text-slate-800">
-                  4. Data Privacy &amp; Confidentiality
-                </h2>
-                <p>
-                  All institutional and contact information submitted through
-                  the registration form is handled strictly for event
-                  administration and educational guidance under CRII&apos;s data
-                  protection standards. Your contact details will never be sold
-                  or shared with unrelated third-party marketers.
-                </p>
-              </section>
+              {CONSENT_SECTIONS.map((sec) => (
+                <section key={sec.title} className="space-y-2">
+                  <h2 className="text-base sm:text-lg font-semibold text-slate-800">
+                    {sec.title}
+                  </h2>
+                  <p>{sec.body}</p>
+                  {sec.bullets && (
+                    <ul className="space-y-2 pt-1">
+                      {sec.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2.5 text-sm text-slate-600"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
 
               <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-start gap-3 text-xs sm:text-sm text-slate-600">
                 <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
